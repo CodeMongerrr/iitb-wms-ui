@@ -1,0 +1,13 @@
+{
+  "name": "Shuttle WMS",
+  "short_name": "Shuttle WMS",
+  "description": "Warehouse console for a shuttle-run pallet store",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#171719",
+  "theme_color": "#171719",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

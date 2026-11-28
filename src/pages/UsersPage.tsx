@@ -47,7 +47,12 @@ export default function UsersPage() {
 
   return (
     <div>
-      <h1>Users</h1>
+      <div className="title-row">
+        <div>
+          <h1>Users</h1>
+          <p className="sub">Admins add technicians and auditors, change roles and remove access. Removed people keep their history.</p>
+        </div>
+      </div>
       {flash && <p className={`notice ${flash.kind}`} role={flash.kind === 'error' ? 'alert' : 'status'}>{flash.text}</p>}
 
       <form className="card inline-form" onSubmit={onCreate} aria-label="Create user">
@@ -67,7 +72,7 @@ export default function UsersPage() {
       {error && <p className="notice error" role="alert">{error}</p>}
       <div className="card scroll-x">
         <table className="table" data-testid="users-table">
-          <thead><tr><th>Username</th><th>Role</th><th>Access</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Username</th><th>Role</th><th>Access</th><th className="r">Actions</th></tr></thead>
           <tbody>
             {data?.map((u) => (
               <tr key={u.id} data-testid={`user-${u.username}`}>
@@ -84,7 +89,7 @@ export default function UsersPage() {
                     </select>
                   ) : u.role}
                 </td>
-                <td>{u.is_active ? 'Active' : 'Removed'}</td>
+                <td><span className={`pill ${u.is_active ? 'active' : 'removed'}`}>{u.is_active ? 'Active' : 'Removed'}</span></td>
                 <td className="row-actions">
                   {u.editable && (
                     <>

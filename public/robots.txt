@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /login
+
+Sitemap: https://iitb-wms.pages.dev/sitemap.xml

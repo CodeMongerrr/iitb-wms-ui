@@ -2,10 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Warehouse Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Shuttle WMS, a console for a shuttle-run pallet store</title>
+    <meta name="description" content="Warehouse console for a 5 by 5 shuttle-run pallet store. Load and unload through the A1 dock, watch the floor live and audit seven days of occupancy. Built by Aditya Joshi." />
+    <meta name="author" content="Aditya Joshi" />
+    <meta name="theme-color" content="#171719" />
+    <link rel="canonical" href="https://iitb-wms.pages.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shuttle WMS" />
+    <meta property="og:title" content="Shuttle WMS. One shuttle, 24 slots." />
+    <meta property="og:description" content="A warehouse console for a shuttle-run pallet store, with a live floor, three roles and seven days of occupancy history." />
+    <meta property="og:url" content="https://iitb-wms.pages.dev/" />
+    <meta property="og:image" content="https://iitb-wms.pages.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Shuttle WMS",
+        "url": "https://iitb-wms.pages.dev/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Warehouse console for a shuttle-run automated pallet store with role-based access.",
+        "author": { "@type": "Person", "name": "Aditya Joshi", "url": "https://joshionchain.com" }
+      }
+    </script>
   </head>
   <body>
+    <noscript>Shuttle WMS needs JavaScript. The code is at https://github.com/CodeMongerrr/iitb-wms-ui</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

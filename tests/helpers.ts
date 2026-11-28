@@ -2,6 +2,7 @@ import { expect, type APIRequestContext, type Page } from '@playwright/test'
 
 export type Role = 'admin' | 'auditor' | 'technician'
 
+export const UI = (process.env.UI_BASE_URL || process.env.BASE_URL || 'http://127.0.0.1:5173').replace(/\/+$/, '')
 export const API = (process.env.API_BASE_URL || process.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '')
 
 /** Demo credentials come only from EVAL_* env vars; nothing is hard-coded. */
@@ -14,6 +15,7 @@ export function creds(role: Role) {
 
 export async function loginUI(page: Page, role: Role) {
   const { username, password } = creds(role)
+  await page.context().addCookies([{ name: 'wms_consent', value: 'no', url: UI }]) // survives clearCookies() in a test
   await page.goto('/login')
   await page.getByLabel('Username').fill(username)
   await page.getByLabel('Password').fill(password)

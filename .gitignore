@@ -28,3 +28,7 @@ test-results/
 playwright-report/
 .env
 .env.local
+
+# design tooling and raw picture downloads
+.taste-skill/
+assets/

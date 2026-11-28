@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { creds, loginUI } from './helpers'
 
 test('wrong password is rejected with a visible message', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app')
   await expect(page).toHaveURL(/\/login$/) // protected route redirects
   await page.getByLabel('Username').fill(creds('technician').username)
   await page.getByLabel('Password').fill('definitely-not-the-password')

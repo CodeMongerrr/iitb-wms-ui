@@ -1,0 +1,29 @@
+# Shuttle WMS
+
+> A warehouse management console for a small shuttle-run automated pallet store, built by Aditya Joshi as a full stack take-home. React and TypeScript front end, Django REST Framework API, Playwright tests. The hosted demo runs on Cloudflare Pages, Workers and D1.
+
+The floor is a 5 by 5 grid, columns A to E and rows 1 to 5. A1 is the transfer dock where pallets enter and leave. The other 24 positions each hold one pallet. One shuttle carries pallets between A1 and the slots. Three roles use it. Technicians load and unload, auditors read the floor and a seven day occupancy history, admins manage users. Every role rule is enforced by the API.
+
+## Pages
+
+- [Landing page](https://iitb-wms.pages.dev/): what the product is, a live demo floor, roles, screens and how it was tested
+- [Console sign in](https://app.iitb-wms.pages.dev/login): needs a demo account, passwords are not public
+- [Console](https://app.iitb-wms.pages.dev/app): warehouse map, load and unload, shuttle status, auditor dashboard, user admin
+
+## Code and documents
+
+- [UI repository](https://github.com/CodeMongerrr/iitb-wms-ui): React app, Playwright suite, README
+- [API repository](https://github.com/CodeMongerrr/iitb-wms-api): Django API, seed command, tests, and the Cloudflare Worker port used for hosting
+- [DESIGN.md](https://github.com/CodeMongerrr/iitb-wms-ui/blob/main/DESIGN.md): interpretation of the brief, data model, permissions, failure handling, the history chart definition
+- [AI_USAGE.md](https://github.com/CodeMongerrr/iitb-wms-ui/blob/main/AI_USAGE.md): how AI tools were used and how the work was checked
+
+## API (hosted)
+
+- Base URL https://iitb-wms-api.joshionchain.workers.dev
+- `GET /health/` is public. Everything else needs `Authorization: Token <key>` from `POST /api/auth/login/`.
+- Main routes `GET /api/warehouse/`, `POST /api/pallets/load/`, `POST /api/locations/<code>/unload/`, `GET /api/shuttle/`, `GET /api/dashboard/`, `/api/users/`.
+
+## Author
+
+- [Aditya Joshi](https://joshionchain.com)
+- [GitHub](https://github.com/CodeMongerrr)

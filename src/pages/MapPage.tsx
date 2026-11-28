@@ -45,15 +45,19 @@ export default function MapPage() {
 
   return (
     <div className="map-page">
-      <div className="toolbar">
-        <h1>Warehouse map</h1>
-        <p className="counts" data-testid="map-counts">
-          {data.counts.occupied} occupied · {data.counts.free} free of {data.counts.capacity}
-        </p>
+      <div className="title-row">
+        <div>
+          <h1>Warehouse floor</h1>
+          <p className="sub" data-testid="map-counts">
+            {data.counts.occupied} occupied · {data.counts.free} free of {data.counts.capacity}
+          </p>
+        </div>
         {operator && (
-          <button className="primary" onClick={() => setLoadOpen(true)} disabled={freeLocations.length === 0}>
-            Load pallet
-          </button>
+          <div className="actions">
+            <button className="primary" onClick={() => setLoadOpen(true)} disabled={freeLocations.length === 0}>
+              Load pallet
+            </button>
+          </div>
         )}
       </div>
 
@@ -65,11 +69,17 @@ export default function MapPage() {
       {error && <p className="notice error" role="alert">Live updates paused. {error}</p>}
 
       <div className="map-layout">
-        <div className="grid" aria-label="Warehouse floor">
+        <div>
+        <ul className="legend" aria-label="Legend">
+          <li><span className="swatch free" /> Free storage</li>
+          <li><span className="swatch occupied" /> Occupied storage</li>
+          <li><span className="swatch transfer" /> A1 transfer point</li>
+        </ul>
+        <div className="floor" aria-label="Warehouse floor">
           <div className="axis" />
           {data.columns.map((c) => <div key={c} className="axis">{c}</div>)}
           {data.rows.map((r) => (
-            <div key={r} className="grid-row">
+            <div key={r} style={{ display: 'contents' }}>
               <div className="axis">{r}</div>
               {data.columns.map((c) => {
                 const location = byCode.get(`${c}${r}`)!
@@ -99,14 +109,9 @@ export default function MapPage() {
             </div>
           ))}
         </div>
+        </div>
 
         <aside className="side">
-          <ul className="legend" aria-label="Legend">
-            <li><span className="swatch free" /> Free storage</li>
-            <li><span className="swatch occupied" /> Occupied storage</li>
-            <li><span className="swatch transfer" /> A1 transfer point</li>
-          </ul>
-
           <section className="card details" aria-live="polite" data-testid="details">
             {!current && <p className="muted">Select a location to see its details.</p>}
             {current?.kind === 'transfer' && (

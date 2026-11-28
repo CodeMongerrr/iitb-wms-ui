@@ -41,9 +41,9 @@ test('auditor dashboard shows live counts and seven days of history', async ({ p
 
 test('technician cannot open the dashboard or user admin', async ({ page, request }) => {
   await loginUI(page, 'technician')
-  await page.goto('/dashboard')
+  await page.goto('/app/dashboard')
   await expect(page.getByRole('alert')).toContainText('cannot open this page')
-  await page.goto('/users')
+  await page.goto('/app/users')
   await expect(page.getByRole('alert')).toContainText('cannot open this page')
 
   const token = await apiToken(request, 'technician')
@@ -55,7 +55,7 @@ test('shuttle page shows the values stored in the database', async ({ page, requ
   const token = await apiToken(request, 'technician')
   const shuttle = await (await request.get(`${API}/api/shuttle/`, { headers: auth(token) })).json()
   await loginUI(page, 'technician')
-  await page.getByRole('link', { name: 'Shuttle' }).click()
+  await page.getByRole('link', { name: 'Shuttle', exact: true }).click()
   await expect(page.getByTestId('shuttle-id')).toHaveText(shuttle.identifier)
   await expect(page.getByTestId('shuttle-battery')).toHaveText(`${shuttle.battery_percent}%`)
   await expect(page.getByTestId('shuttle')).toContainText(shuttle.status)

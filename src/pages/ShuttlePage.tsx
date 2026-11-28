@@ -8,20 +8,30 @@ export default function ShuttlePage() {
   if (!data) return error ? <p className="notice error" role="alert">{error}</p> : <p className="loading">Loading…</p>
   return (
     <div>
-      <h1>Shuttle status</h1>
-      <section className="card shuttle" data-testid="shuttle">
-        <dl>
-          <dt>Identifier</dt><dd data-testid="shuttle-id">{data.identifier}</dd>
-          <dt>Status</dt><dd><span className={`badge ${data.status}`}>{data.status}</span></dd>
-          <dt>Battery</dt>
-          <dd>
-            <meter min={0} max={100} low={20} high={60} optimum={100} value={data.battery_percent} aria-label="Battery" />{' '}
-            <span data-testid="shuttle-battery">{data.battery_percent}%</span>
-          </dd>
-          <dt>Last updated</dt><dd>{formatTime(data.updated_at)}</dd>
-        </dl>
-      </section>
-      <p className="muted">Values are stored in the database. Editing and battery simulation are out of scope.</p>
+      <div className="title-row">
+        <div>
+          <h1>Shuttle status</h1>
+          <p className="sub">The one shuttle that carries every pallet between A1 and its slot.</p>
+        </div>
+      </div>
+      <div className="shuttle-grid" data-testid="shuttle">
+        <section className="card battery">
+          <h2>Battery</h2>
+          <span className="figure" data-testid="shuttle-battery">{data.battery_percent}%</span>
+          <div className="bar" role="meter" aria-label="Battery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={data.battery_percent}>
+            <span className={data.battery_percent < 20 ? 'low' : ''} style={{ width: `${data.battery_percent}%` }} />
+          </div>
+        </section>
+        <section className="card shuttle">
+          <h2>Details</h2>
+          <dl>
+            <dt>Identifier</dt><dd className="num" data-testid="shuttle-id">{data.identifier}</dd>
+            <dt>Status</dt><dd><span className={`pill ${data.status}`}>{data.status}</span></dd>
+            <dt>Last updated</dt><dd>{formatTime(data.updated_at)}</dd>
+          </dl>
+          <p className="muted">Stored in the database. Editing and battery simulation are out of scope for this build.</p>
+        </section>
+      </div>
     </div>
   )
 }

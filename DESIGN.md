@@ -15,7 +15,9 @@ React + TypeScript (Vite)  --HTTPS, JSON, Token auth-->  Django REST Framework  
        polls /api/warehouse/ every 2 s
 ```
 
-- The UI is a single page app with `react-router-dom`. Charts use `recharts`. Styling is plain CSS, no component library.
+- The UI is a single page app with `react-router-dom`. Charts use `recharts`. Styling is plain CSS with one set of colour tokens in `src/index.css`, no component library.
+- Routes. `/` is the landing page, loaded as its own chunk so the console never downloads it. `/login` signs in. The console is under `/app` (`/app`, `/app/shuttle`, `/app/dashboard`, `/app/users`). Old paths such as `/dashboard` redirect. Hosted, the same build is also deployed to `app.iitb-wms.pages.dev`, and on that host `/` goes straight to the console (`src/site.ts`).
+- Look. A dark console, because the floor colours carry the meaning and should be the only colour on screen. Green free, red occupied and blue A1 are used for nothing else. Figures, codes and pallet numbers use a monospace face so digits line up; text uses Public Sans.
 - The API has two Django apps. `accounts` holds users, roles, login and user admin. `warehouse` holds pallets, operations, the shuttle, stock rules and the seed command.
 - Business rules for stock live in `warehouse/services.py`, so views only translate HTTP to function calls.
 - Hosting is on Cloudflare. The UI is a static build on Pages. The API is a Worker on D1, a TypeScript port of the Django API in the API repo's `cloudflare/` folder with the same routes, JSON and database constraints. The Playwright suite passes against both, which is how the port is checked.
@@ -108,6 +110,12 @@ The map polls `GET /api/warehouse/` every 2 seconds while the tab is visible, an
 - Pallet number and barcode are letters, digits and hyphens. Barcode is 4 to 64 characters.
 - Usernames cannot be changed after creation.
 - Times are stored in UTC and displayed in the viewer's local time. Daily buckets use IST.
+
+## Landing page and cookies
+
+- The landing page's demo floor (`src/components/FloorMotion.tsx`) is a front end simulation. It never calls the API, so it cannot change real stock, and it pauses when off screen or in a background tab. With reduced motion turned on, the shuttle jumps instead of travelling.
+- One optional preference cookie, `wms_user`, holds the last username so the sign in form is filled in. It is written only after the visitor presses "Allow" on the notice. `wms_consent` stores the answer itself. The login token stays in `localStorage` and is not a cookie, so there is no CSRF exposure from these cookies.
+- The Playwright config pre-answers the notice so it never covers a control under test. `landing.spec.ts` starts without cookies to test the notice itself.
 
 ## Trade-offs
 

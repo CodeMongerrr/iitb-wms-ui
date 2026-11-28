@@ -11,21 +11,26 @@ A small warehouse management app for a 5 by 5 floor (columns A to E, rows 1 to 5
 | --- | --- |
 | UI repository | https://github.com/CodeMongerrr/iitb-wms-ui |
 | API repository | https://github.com/CodeMongerrr/iitb-wms-api ([setup README](https://github.com/CodeMongerrr/iitb-wms-api#readme)) |
-| Hosted UI and login | https://iitb-wms.pages.dev/login |
+| Hosted landing page | https://iitb-wms.pages.dev |
+| Hosted console and login | https://app.iitb-wms.pages.dev/login |
 | Hosted API | https://iitb-wms-api.joshionchain.workers.dev (health check at `/health/`) |
 
 Demo usernames are `demo_admin`, `demo_auditor` and `demo_technician`. Hosted passwords are supplied separately and are not in either repository.
 
 ## Features
 
-- Warehouse map with a legend, green free and red occupied cells that also say "Free" or "Occupied", and a striped A1 marked "Transfer". Selecting a cell shows its pallet.
+- Landing page at `/` with a live demo floor where a shuttle moves pallets on its own or to any slot you tap, the round trip of a pallet, the three roles, a tour of the console screens, how it was tested, and a footer with the code links and the author. It runs in the browser only and makes no API calls.
+- The console lives under `/app` (sign in at `/login`). Hosted, it has its own subdomain, `app.iitb-wms.pages.dev`, where `/` opens the console straight away.
+- Warehouse map with a legend, green free and red occupied cells that also say "Free" or "Occupied", and a solid blue A1 marked "Transfer". Selecting a cell shows its pallet.
 - Load dialog (pallet number, barcode, product, quantity, destination) and Unload from a selected cell, with clear success and error messages.
 - The map polls every 2 seconds while the tab is visible, so changes from other sessions show within 5 seconds.
 - Shuttle status page backed by the database.
 - Auditor dashboard with occupied and free counts, a 7 day occupancy chart, stock by product, recent shuttle moves and every stored pallet.
 - User admin page for creating users, changing roles, resetting passwords and removing access.
 - Every role rule is enforced by the API. The UI only hides what a role cannot use.
-- Works on phone and desktop widths.
+- Works on phone and desktop widths. On a phone the console's side rail becomes a bottom bar.
+- One optional cookie. A notice on the landing and sign in pages asks first. With "Allow", the last username is kept so the sign in form is filled in next time. With "No thanks", only the answer itself is kept. "Cookie settings" in the footer changes it.
+- `llms.txt`, `robots.txt`, `sitemap.xml`, a web manifest, social preview image, structured data and security headers (`public/_headers`) for the hosted site.
 
 ## Runtimes
 
@@ -78,7 +83,7 @@ npm test
 
 `npm test` runs the Playwright suite in Chromium against the UI and API that are already running. It does not start servers. Reporters are `list` and a full `json` report.
 
-The suite has 13 tests in `tests/`.
+The suite has 16 tests in `tests/`.
 
 | File | Covers |
 | --- | --- |
@@ -88,15 +93,16 @@ The suite has 13 tests in `tests/`.
 | `live.spec.ts` | A load and unload from another session show up within 5 seconds |
 | `users.spec.ts` | Admin creates a technician who logs in, removing access logs them out, short password refused by the API |
 | `mobile.spec.ts` | 375 px wide map with no sideways scroll and a dialog that fits |
+| `landing.spec.ts` | Landing page content, the demo floor responds to a tap, links to the console and the author, `llms.txt` is served, the username handoff to sign in, and the cookie is kept only after "Allow" |
 
 Each test creates its own uniquely named data and unloads what it loaded, so the suite can be rerun against the same database. Tests run with one worker because they share one database.
 
 ### Recorded results (28 Nov 2026)
 
-- 13 passed, 0 failed, 0 skipped on three consecutive runs against a local API and UI.
-- 13 passed on fresh clones of both repositories with a fresh SQLite database, custom `EVAL_*` usernames and non default ports, following the evaluator steps.
+- After the landing page and redesign, 16 passed, 0 failed, 0 skipped against a local API and UI, and 16 passed against the hosted sites (13 against app.iitb-wms.pages.dev, 3 landing tests against iitb-wms.pages.dev).
+- Before that, with 13 tests, 13 passed on three consecutive local runs and 13 passed on fresh clones of both repositories with a fresh SQLite database, custom `EVAL_*` usernames and non default ports, following the evaluator steps.
 - API unit tests (`python manage.py test` in the API repo) passed 24 of 24.
-- 13 passed against the Cloudflare Worker port on a local D1 database (two runs) and 13 passed against the hosted site at iitb-wms.pages.dev.
+- 13 passed against the Cloudflare Worker port on a local D1 database (two runs).
 
 Known gap. Tests that need a free or occupied location skip themselves if the warehouse is full or empty. With the seeded data neither happens.
 
@@ -108,5 +114,6 @@ Known gap. Tests that need a free or occupied location skip themselves if the wa
 - Shuttle status is read-only, as the brief allows.
 - Live updates use polling, not push.
 - Every test run that creates a user leaves a deactivated user behind.
+- The cookie choice is kept per host. `pages.dev` is a public suffix, so the landing site and the app subdomain cannot share a cookie, and each asks once.
 
 More detail in [DESIGN.md](DESIGN.md).
