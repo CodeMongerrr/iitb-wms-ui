@@ -74,7 +74,7 @@ export default function DashboardPage() {
                   <td>{formatTime(op.created_at)}</td>
                   <td>{op.kind === 'load' ? `A1 → ${op.location}` : `${op.location} → A1`}</td>
                   <td>{op.pallet_number}</td>
-                  <td>{op.user ?? '—'}</td>
+                  <td>{op.user ?? 'n/a'}</td>
                 </tr>
               ))}
             </tbody>

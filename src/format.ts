@@ -1,1 +1,1 @@
-export const formatTime = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : '—')
+export const formatTime = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : 'n/a')

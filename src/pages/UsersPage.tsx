@@ -35,7 +35,7 @@ export default function UsersPage() {
   }
 
   function resetPassword(user: ManagedUser) {
-    const password = window.prompt(`New password for ${user.username} (12+ characters, no spaces):`)
+    const password = window.prompt(`New password for ${user.username} (12 or more characters, no spaces)`)
     if (!password) return
     run(() => api(`/api/users/${user.id}/set-password/`, { method: 'POST', body: { password } }), `Password reset for ${user.username}. Their sessions were ended.`)
   }

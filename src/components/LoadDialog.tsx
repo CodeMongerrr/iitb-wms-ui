@@ -89,7 +89,7 @@ export default function LoadDialog({ open, freeLocations, initialLocation, onClo
           </select>
           {fieldError('location')}
         </label>
-        {error && <p className="notice error" role="alert">Load failed: {error.message}</p>}
+        {error && <p className="notice error" role="alert">Load failed. {error.message}</p>}
         <div className="actions">
           <button type="button" onClick={onClose} disabled={busy}>Cancel</button>
           <button type="submit" className="primary" disabled={busy || freeLocations.length === 0}>

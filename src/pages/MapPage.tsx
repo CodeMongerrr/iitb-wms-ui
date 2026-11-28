@@ -36,7 +36,7 @@ export default function MapPage() {
       const pallet = await api<Pallet>(`/api/locations/${location}/unload/`, { method: 'POST' })
       setFlash({ kind: 'success', text: `Unloaded ${pallet.pallet_number} from ${location} to A1. It has left stock.` })
     } catch (err) {
-      setFlash({ kind: 'error', text: `Unload failed: ${err instanceof ApiError ? err.message : 'unknown error'}` })
+      setFlash({ kind: 'error', text: `Unload failed. ${err instanceof ApiError ? err.message : 'unknown error'}` })
     } finally {
       setBusy(false)
       refresh()
@@ -62,7 +62,7 @@ export default function MapPage() {
           {flash.text} <button className="link" onClick={() => setFlash(null)} aria-label="Dismiss">×</button>
         </p>
       )}
-      {error && <p className="notice error" role="alert">Live updates paused: {error}</p>}
+      {error && <p className="notice error" role="alert">Live updates paused. {error}</p>}
 
       <div className="map-layout">
         <div className="grid" aria-label="Warehouse floor">
@@ -132,7 +132,7 @@ export default function MapPage() {
                   <dt>Product</dt><dd>{current.pallet.product_name}</dd>
                   <dt>Quantity</dt><dd>{current.pallet.quantity}</dd>
                   <dt>Loaded</dt><dd>{formatTime(current.pallet.loaded_at)}</dd>
-                  <dt>Loaded by</dt><dd>{current.pallet.loaded_by ?? '—'}</dd>
+                  <dt>Loaded by</dt><dd>{current.pallet.loaded_by ?? 'n/a'}</dd>
                 </dl>
                 {operator && (
                   <button className="danger" onClick={() => unload(current.code)} disabled={busy}>
