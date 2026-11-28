@@ -216,6 +216,12 @@ input:focus, select:focus { border-color: var(--accent); outline: none; box-shad
 .inline-form h2 { grid-column: 1 / -1; margin: 0; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .row-actions button { height: 32px; padding: 0 12px; font-size: 13px; }
+.row-actions .muted { align-self: center; font-size: 13px; }
+.row-form { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.row-form input { height: 32px; width: 200px; font-size: 14px; }
+.field { display: grid; gap: 6px; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.check input { height: auto; }
 
 /* ---------- sign in ---------- */
 .login { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
