@@ -102,7 +102,7 @@ Each test creates its own uniquely named data and unloads what it loaded, so the
 
 ### Recorded results (28 Nov 2026)
 
-- After the display settings, map search and security fixes, 19 passed, 0 failed, 0 skipped against a local API and UI. API unit tests passed 27 of 27.
+- After the display settings, map search and security fixes, 19 passed, 0 failed, 0 skipped against a local API and UI, and 19 passed against the hosted sites (16 against app.iitb-wms.pages.dev, 3 landing tests against iitb-wms.pages.dev). API unit tests passed 27 of 27.
 - After the landing page and redesign, 16 passed, 0 failed, 0 skipped against a local API and UI, and 16 passed against the hosted sites (13 against app.iitb-wms.pages.dev, 3 landing tests against iitb-wms.pages.dev).
 - Before that, with 13 tests, 13 passed on three consecutive local runs and 13 passed on fresh clones of both repositories with a fresh SQLite database, custom `EVAL_*` usernames and non default ports, following the evaluator steps.
 - API unit tests (`python manage.py test` in the API repo) passed 24 of 24.
