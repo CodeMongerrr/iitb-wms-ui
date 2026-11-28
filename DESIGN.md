@@ -126,6 +126,22 @@ The map polls `GET /api/warehouse/` every 2 seconds while the tab is visible, an
 - No component library keeps the UI small and every line easy to explain, at the cost of hand written CSS.
 - Playwright runs with one worker so tests that change shared stock do not interfere.
 
+## Security review
+
+Before submitting I ran a red team pass against a throwaway local database. It tried missing and stale tokens, role escalation, removing the last admin, mass assignment, bad location codes, odd quantities, duplicate codes, parallel loads and unloads, forged headers and the seed command. What it found and what changed.
+
+| Finding | Fix |
+| --- | --- |
+| Ten parallel unloads of one slot on SQLite gave some 500 "database is locked" errors | SQLite transactions take the write lock at the start and wait up to 20 seconds. Now one request wins and the rest get 409 |
+| A changing `X-Forwarded-For` header got around the login limit | The throttle trusts no proxy locally and exactly one hop on Vercel |
+| A JSON list as the login body crashed with a 500 | It is a normal 400 |
+| `ß` upper-cases to `SS`, so a code could change and outgrow its column | Pallet numbers and barcodes must be ASCII |
+| `Tech1` and `tech1` could both exist | Usernames are unique ignoring case |
+| No upper limit on password length | 128 characters, as the brief says |
+| Reseeding with a new demo password left old tokens working | A changed password ends that user's sessions |
+
+Each fix has a unit test. What held up included every role check, token revocation on logout, reset and removal, the database constraints under parallel loads, and React escaping pallet names. Still open. If an admin changes someone's role while they are signed in, their screen keeps the old menu until they reload, though the API already enforces the new role. The login limit is counted per server instance, so on Vercel each warm instance keeps its own count.
+
 ## Deferred work
 
 - Editing shuttle status and battery, and linking shuttle state to operations.

@@ -22,11 +22,13 @@ Demo usernames are `demo_admin`, `demo_auditor` and `demo_technician`. Hosted pa
 - Landing page at `/` with a live demo floor where a shuttle moves pallets on its own or to any slot you tap, the round trip of a pallet, the three roles, a tour of the console screens, how it was tested, and a footer with the code links and the author. It runs in the browser only and makes no API calls.
 - The console lives under `/app` (sign in at `/login`). Hosted, it has its own subdomain, `app.iitb-wms.pages.dev`, where `/` opens the console straight away.
 - Warehouse map with a legend, green free and red occupied cells that also say "Free" or "Occupied", and a solid blue A1 marked "Transfer". Selecting a cell shows its pallet.
-- Load dialog (pallet number, barcode, product, quantity, destination) and Unload from a selected cell, with clear success and error messages.
+- Load dialog (pallet number, barcode, product, quantity, destination) and Unload from a selected cell, with clear success and error messages. Unload asks for confirmation in the details panel first.
+- Map search finds pallets by number, barcode or product and highlights their cells. Arrow keys move across the grid. A live marker shows when the map last updated.
+- Display menu in the top bar. Theme (dark, light or follow the system), density (comfortable or compact) and what occupied cells show (pallet number, product, barcode or quantity). Saved in this browser only and never sent to the API.
 - The map polls every 2 seconds while the tab is visible, so changes from other sessions show within 5 seconds.
 - Shuttle status page backed by the database.
 - Auditor dashboard with occupied and free counts, a 7 day occupancy chart, stock by product, recent shuttle moves and every stored pallet.
-- User admin page for creating users, changing roles, resetting passwords and removing access.
+- User admin page for creating users, changing roles, resetting passwords and removing access. Passwords are masked, and reset and removal are confirmed inside the row.
 - Every role rule is enforced by the API. The UI only hides what a role cannot use.
 - Works on phone and desktop widths. On a phone the console's side rail becomes a bottom bar.
 - One optional cookie. A notice on the landing and sign in pages asks first. With "Allow", the last username is kept so the sign in form is filled in next time. With "No thanks", only the answer itself is kept. "Cookie settings" in the footer changes it.
@@ -83,15 +85,16 @@ npm test
 
 `npm test` runs the Playwright suite in Chromium against the UI and API that are already running. It does not start servers. Reporters are `list` and a full `json` report.
 
-The suite has 16 tests in `tests/`.
+The suite has 19 tests in `tests/`.
 
 | File | Covers |
 | --- | --- |
 | `auth.spec.ts` | Redirect to login, wrong password message, navigation per role |
-| `stock.spec.ts` | Load through the dialog, details panel, unload, duplicate pallet refused, API refuses occupied location and A1 |
+| `stock.spec.ts` | Load through the dialog, details panel, unload cancelled then confirmed, duplicate pallet refused, API refuses occupied location and A1 |
 | `roles.spec.ts` | Auditor is read-only in UI and API, dashboard counts match the API and today's chart point, technician blocked from dashboard and users, shuttle values |
 | `live.spec.ts` | A load and unload from another session show up within 5 seconds |
-| `users.spec.ts` | Admin creates a technician who logs in, removing access logs them out, short password refused by the API |
+| `users.spec.ts` | Admin creates a technician who logs in, removing access logs them out, short password refused by the API, password reset in the row makes the old password fail |
+| `display.spec.ts` | Map search highlights the right cell, the cell label setting changes what cells show, theme and density survive a reload |
 | `mobile.spec.ts` | 375 px wide map with no sideways scroll and a dialog that fits |
 | `landing.spec.ts` | Landing page content, the demo floor responds to a tap, links to the console and the author, `llms.txt` is served, the username handoff to sign in, and the cookie is kept only after "Allow" |
 
@@ -99,6 +102,7 @@ Each test creates its own uniquely named data and unloads what it loaded, so the
 
 ### Recorded results (28 Nov 2026)
 
+- After the display settings, map search and security fixes, 19 passed, 0 failed, 0 skipped against a local API and UI. API unit tests passed 27 of 27.
 - After the landing page and redesign, 16 passed, 0 failed, 0 skipped against a local API and UI, and 16 passed against the hosted sites (13 against app.iitb-wms.pages.dev, 3 landing tests against iitb-wms.pages.dev).
 - Before that, with 13 tests, 13 passed on three consecutive local runs and 13 passed on fresh clones of both repositories with a fresh SQLite database, custom `EVAL_*` usernames and non default ports, following the evaluator steps.
 - API unit tests (`python manage.py test` in the API repo) passed 24 of 24.
