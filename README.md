@@ -13,7 +13,7 @@ A small warehouse management app for a 5 by 5 floor (columns A to E, rows 1 to 5
 | API repository | https://github.com/CodeMongerrr/iitb-wms-api ([setup README](https://github.com/CodeMongerrr/iitb-wms-api#readme)) |
 | Hosted landing page | https://iitb-wms.pages.dev |
 | Hosted console and login | https://app.iitb-wms.pages.dev/login |
-| Hosted API | https://iitb-wms-api.joshionchain.workers.dev (health check at `/health/`) |
+| Hosted API | https://iitb-wms-api.vercel.app (health check at `/health/`) |
 
 Demo usernames are `demo_admin`, `demo_auditor` and `demo_technician`. Hosted passwords are supplied separately and are not in either repository.
 
@@ -102,13 +102,12 @@ Each test creates its own uniquely named data and unloads what it loaded, so the
 - After the landing page and redesign, 16 passed, 0 failed, 0 skipped against a local API and UI, and 16 passed against the hosted sites (13 against app.iitb-wms.pages.dev, 3 landing tests against iitb-wms.pages.dev).
 - Before that, with 13 tests, 13 passed on three consecutive local runs and 13 passed on fresh clones of both repositories with a fresh SQLite database, custom `EVAL_*` usernames and non default ports, following the evaluator steps.
 - API unit tests (`python manage.py test` in the API repo) passed 24 of 24.
-- 13 passed against the Cloudflare Worker port on a local D1 database (two runs).
 
 Known gap. Tests that need a free or occupied location skip themselves if the warehouse is full or empty. With the seeded data neither happens.
 
 ## Known limitations
 
-- The hosted demo runs on Cloudflare, with the UI on Pages and the API as a Worker on D1. The Worker is a TypeScript port of the Django API with the same routes and rules, because Django does not run on Workers. See the API README.
+- Hosted, the UI is on Cloudflare Pages and the Django API is on Vercel's free plan with a Neon Postgres database. Both are free tiers, so the first request after a quiet period can take a few seconds while the function and the database wake up. See the API README.
 - Login tokens live in `localStorage`, and each user has one token, so logging out ends all of that user's sessions.
 - Admin accounts cannot be edited through the app. Admins manage auditor and technician accounts only.
 - Shuttle status is read-only, as the brief allows.

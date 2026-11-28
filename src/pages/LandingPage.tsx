@@ -235,7 +235,7 @@ export default function LandingPage() {
         <div className="p-tile"><strong className="num">13</strong><span>Playwright tests in a real browser</span></div>
         <div className="p-tile"><strong>Django and DRF</strong><span>The API, its rules and its database constraints</span></div>
         <div className="p-tile"><strong>React and TypeScript</strong><span>This interface</span></div>
-        <div className="p-tile"><strong>Cloudflare</strong><span>Pages, Workers and D1 for the hosted demo</span></div>
+        <div className="p-tile"><strong>Cloudflare and Vercel</strong><span>The interface on Pages, the Django API on Vercel with Neon Postgres</span></div>
         <div className="p-tile"><strong>Free to run</strong><span>No paid service, card or custom domain anywhere in the stack</span></div>
         <figure className="p-tile p-photo">
           <img src="/img/high-bay-warehouse-in-the-central-industrial.jpg" width="1100" height="1693" loading="lazy" alt="A tall aisle of an automated high-bay warehouse stacked with boxes" />

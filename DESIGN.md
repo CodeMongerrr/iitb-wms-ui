@@ -20,7 +20,7 @@ React + TypeScript (Vite)  --HTTPS, JSON, Token auth-->  Django REST Framework  
 - Look. A dark console, because the floor colours carry the meaning and should be the only colour on screen. Green free, red occupied and blue A1 are used for nothing else. Figures, codes and pallet numbers use a monospace face so digits line up; text uses Public Sans.
 - The API has two Django apps. `accounts` holds users, roles, login and user admin. `warehouse` holds pallets, operations, the shuttle, stock rules and the seed command.
 - Business rules for stock live in `warehouse/services.py`, so views only translate HTTP to function calls.
-- Hosting is on Cloudflare. The UI is a static build on Pages. The API is a Worker on D1, a TypeScript port of the Django API in the API repo's `cloudflare/` folder with the same routes, JSON and database constraints. The Playwright suite passes against both, which is how the port is checked.
+- Hosting. The UI is a static build on Cloudflare Pages. The API is the same Django code on Vercel's free Python runtime, with Neon Postgres as the hosted database. Locally and in evaluation it is SQLite.
 
 ## Data model
 
@@ -119,7 +119,7 @@ The map polls `GET /api/warehouse/` every 2 seconds while the tab is visible, an
 
 ## Trade-offs
 
-- Two API implementations for one contract. Django is the reference that the evaluator runs. The Worker exists only because Cloudflare cannot run Django. Any API change has to land in both, and the shared Playwright suite is what catches drift.
+- Serverless hosting for Django. It needs no server to manage and costs nothing, at the price of cold starts and a login rate limit counted per function instance rather than globally.
 
 - DRF token auth with the token in `localStorage` is simple to explain and works across domains without CSRF setup. The cost is that an XSS bug could read the token, and one token per user means logout ends all of that user's sessions. Per session expiring tokens or HttpOnly cookies would be next.
 - History is computed on request from pallet rows. That is exact and needs no scheduler, and it is fast at this size. A daily snapshot table would be needed with years of data.
