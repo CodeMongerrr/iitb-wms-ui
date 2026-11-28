@@ -10,7 +10,7 @@ A small warehouse management app for a 5 by 5 floor (columns A to E, rows 1 to 5
 | | |
 | --- | --- |
 | UI repository | https://github.com/CodeMongerrr/iitb-wms-ui |
-| API repository | https://github.com/CodeMongerrr/iitb-wms-api ([setup README](https://github.com/CodeMongerrr/iitb-wms-api#readme)) |
+| API repository | https://github.com/CodeMongerrr/iitb-wms-api ([setup README](https://github.com/CodeMongerrr/iitb-wms-api/blob/ea162e05df8cf2d02a7801aa517d2e0ff08a05d6/README.md)) |
 | Hosted landing page | https://iitb-wms.pages.dev |
 | Hosted console and login | https://app.iitb-wms.pages.dev/login |
 | Hosted API | https://iitb-wms-api.vercel.app (health check at `/health/`) |
@@ -41,7 +41,7 @@ Demo usernames are `demo_admin`, `demo_auditor` and `demo_technician`. Hosted pa
 
 ## Run locally
 
-Start the API first (full steps in the [API README](https://github.com/CodeMongerrr/iitb-wms-api#readme)).
+Start the API first (full steps in the [API README](https://github.com/CodeMongerrr/iitb-wms-api/blob/ea162e05df8cf2d02a7801aa517d2e0ff08a05d6/README.md)).
 
 ```bash
 cd iitb-wms-api
