@@ -44,8 +44,12 @@ test.describe('technician stock workflows', () => {
     await expect(details).toContainText('Playwright widgets')
     await expect(details).toContainText('12')
 
-    page.once('dialog', (d) => d.accept()) // confirm()
+    // Unload asks for confirmation in the panel. Cancel first and check nothing changed.
     await page.getByRole('button', { name: `Unload ${target}` }).click()
+    await page.getByRole('button', { name: 'Cancel' }).click()
+    await expect(cell).toHaveAttribute('data-state', 'occupied')
+    await page.getByRole('button', { name: `Unload ${target}` }).click()
+    await page.getByRole('button', { name: 'Confirm unload' }).click()
     await expect(page.getByRole('status')).toContainText(`Unloaded ${id} from ${target} to A1`)
     await expect(cell).toHaveAttribute('data-state', 'free')
   })

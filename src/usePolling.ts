@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 export function usePolling<T>(fetcher: () => Promise<T>, intervalMs = 2000) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [updatedAt, setUpdatedAt] = useState<Date | null>(null)
   const fetcherRef = useRef(fetcher)
   fetcherRef.current = fetcher
 
@@ -14,6 +15,7 @@ export function usePolling<T>(fetcher: () => Promise<T>, intervalMs = 2000) {
     try {
       setData(await fetcherRef.current())
       setError(null)
+      setUpdatedAt(new Date())
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load')
     }
@@ -32,5 +34,5 @@ export function usePolling<T>(fetcher: () => Promise<T>, intervalMs = 2000) {
     }
   }, [refresh, intervalMs])
 
-  return { data, error, refresh }
+  return { data, error, refresh, updatedAt }
 }

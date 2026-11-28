@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './auth'
 import CookieNotice from './components/CookieNotice'
+import DisplayMenu from './components/DisplayMenu'
 import { ChartIcon, FloorMark, LogoutIcon, MapIcon, ShuttleIcon, UsersIcon } from './components/Icons'
 import { can } from './permissions'
 import DashboardPage from './pages/DashboardPage'
@@ -10,6 +11,7 @@ import MapPage from './pages/MapPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ShuttlePage from './pages/ShuttlePage'
 import UsersPage from './pages/UsersPage'
+import { usePrefs, useResolvedTheme } from './prefs'
 import { isAppHost } from './site'
 import type { Role } from './types'
 
@@ -27,8 +29,10 @@ function RailLink({ to, label, icon, end }: { to: string; label: string; icon: R
 
 function Layout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
+  const { density } = usePrefs()
+  const theme = useResolvedTheme()
   return (
-    <div className="shell">
+    <div className="shell" data-theme={theme} data-density={density}>
       <aside className="rail">
         <Link to="/" className="mark" aria-label="Shuttle WMS home"><FloorMark /></Link>
         <nav aria-label="Main">
@@ -45,6 +49,7 @@ function Layout({ children }: { children: ReactNode }) {
           <Link to="/app" className="product">Shuttle WMS</Link>
           <span className="scope">Floor A1 to E5 · shuttle SH-01</span>
           <div className="who">
+            <DisplayMenu />
             <span className="avatar" aria-hidden="true">{user?.username.slice(0, 2).toUpperCase()}</span>
             <span data-testid="current-user">
               {user?.username} <span className="pill">{user?.role}</span>
