@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * Fetch now, then every `intervalMs` while the tab is visible. Returns `refresh` so a
  * page can re-fetch right after its own action instead of waiting for the next tick.
  */
-export function usePolling<T>(fetcher: () => Promise<T>, intervalMs = 3000) {
+export function usePolling<T>(fetcher: () => Promise<T>, intervalMs = 2000) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState<string | null>(null)
   const fetcherRef = useRef(fetcher)

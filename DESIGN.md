@@ -12,12 +12,13 @@
 
 ```
 React + TypeScript (Vite)  --HTTPS, JSON, Token auth-->  Django REST Framework  -->  SQLite (local) / Postgres (hosted)
-       polls /api/warehouse/ every 3 s
+       polls /api/warehouse/ every 2 s
 ```
 
 - The UI is a single page app with `react-router-dom`. Charts use `recharts`. Styling is plain CSS, no component library.
 - The API has two Django apps. `accounts` holds users, roles, login and user admin. `warehouse` holds pallets, operations, the shuttle, stock rules and the seed command.
 - Business rules for stock live in `warehouse/services.py`, so views only translate HTTP to function calls.
+- Hosting is on Cloudflare. The UI is a static build on Pages. The API is a Worker on D1, a TypeScript port of the Django API in the API repo's `cloudflare/` folder with the same routes, JSON and database constraints. The Playwright suite passes against both, which is how the port is checked.
 
 ## Data model
 
@@ -90,7 +91,7 @@ Admin user management has extra limits.
 
 ## Live updates
 
-The map polls `GET /api/warehouse/` every 3 seconds while the tab is visible, and right after the user's own action. One request returns the whole floor, so a poll is cheap. When the tab becomes visible again it refreshes at once. Polling was chosen over WebSockets because it needs no extra infrastructure on free hosting and easily meets the 5 second target.
+The map polls `GET /api/warehouse/` every 2 seconds while the tab is visible, and right after the user's own action. One request returns the whole floor, so a poll is cheap. When the tab becomes visible again it refreshes at once. Polling was chosen over WebSockets because it needs no extra infrastructure on free hosting and easily meets the 5 second target.
 
 ## Historical occupancy chart
 
@@ -109,6 +110,8 @@ The map polls `GET /api/warehouse/` every 3 seconds while the tab is visible, an
 - Times are stored in UTC and displayed in the viewer's local time. Daily buckets use IST.
 
 ## Trade-offs
+
+- Two API implementations for one contract. Django is the reference that the evaluator runs. The Worker exists only because Cloudflare cannot run Django. Any API change has to land in both, and the shared Playwright suite is what catches drift.
 
 - DRF token auth with the token in `localStorage` is simple to explain and works across domains without CSRF setup. The cost is that an XSS bug could read the token, and one token per user means logout ends all of that user's sessions. Per session expiring tokens or HttpOnly cookies would be next.
 - History is computed on request from pallet rows. That is exact and needs no scheduler, and it is fast at this size. A daily snapshot table would be needed with years of data.

@@ -11,8 +11,8 @@ A small warehouse management app for a 5 by 5 floor (columns A to E, rows 1 to 5
 | --- | --- |
 | UI repository | https://github.com/CodeMongerrr/iitb-wms-ui |
 | API repository | https://github.com/CodeMongerrr/iitb-wms-api ([setup README](https://github.com/CodeMongerrr/iitb-wms-api#readme)) |
-| Hosted UI and login | TBD |
-| Hosted API | TBD (health check at `/health/`) |
+| Hosted UI and login | https://iitb-wms.pages.dev/login |
+| Hosted API | https://iitb-wms-api.joshionchain.workers.dev (health check at `/health/`) |
 
 Demo usernames are `demo_admin`, `demo_auditor` and `demo_technician`. Hosted passwords are supplied separately and are not in either repository.
 
@@ -20,7 +20,7 @@ Demo usernames are `demo_admin`, `demo_auditor` and `demo_technician`. Hosted pa
 
 - Warehouse map with a legend, green free and red occupied cells that also say "Free" or "Occupied", and a striped A1 marked "Transfer". Selecting a cell shows its pallet.
 - Load dialog (pallet number, barcode, product, quantity, destination) and Unload from a selected cell, with clear success and error messages.
-- The map polls every 3 seconds while the tab is visible, so changes from other sessions show within 5 seconds.
+- The map polls every 2 seconds while the tab is visible, so changes from other sessions show within 5 seconds.
 - Shuttle status page backed by the database.
 - Auditor dashboard with occupied and free counts, a 7 day occupancy chart, stock by product, recent shuttle moves and every stored pallet.
 - User admin page for creating users, changing roles, resetting passwords and removing access.
@@ -96,12 +96,13 @@ Each test creates its own uniquely named data and unloads what it loaded, so the
 - 13 passed, 0 failed, 0 skipped on three consecutive runs against a local API and UI.
 - 13 passed on fresh clones of both repositories with a fresh SQLite database, custom `EVAL_*` usernames and non default ports, following the evaluator steps.
 - API unit tests (`python manage.py test` in the API repo) passed 24 of 24.
+- 13 passed against the Cloudflare Worker port on a local D1 database (two runs) and 13 passed against the hosted site at iitb-wms.pages.dev.
 
 Known gap. Tests that need a free or occupied location skip themselves if the warehouse is full or empty. With the seeded data neither happens.
 
 ## Known limitations
 
-- Hosted API runs on a free plan that sleeps when idle. The first request after a pause can take up to a minute.
+- The hosted demo runs on Cloudflare, with the UI on Pages and the API as a Worker on D1. The Worker is a TypeScript port of the Django API with the same routes and rules, because Django does not run on Workers. See the API README.
 - Login tokens live in `localStorage`, and each user has one token, so logging out ends all of that user's sessions.
 - Admin accounts cannot be edited through the app. Admins manage auditor and technician accounts only.
 - Shuttle status is read-only, as the brief allows.

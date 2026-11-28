@@ -14,7 +14,7 @@ I gave the agent the full brief and asked it to plan, build, test and document b
 - API. Wrote the Django models, serializers, permission classes, load and unload logic, the `seed_demo` command and the API unit tests.
 - UI. Wrote the React pages, the API client, the polling hook, styles and the Playwright suite.
 - Docs. Drafted README.md, DESIGN.md, the API README and this file.
-- Deployment. Wrote `render.yaml` and `vercel.json`.
+- Deployment. Wrote the Cloudflare Worker port of the API (`cloudflare/` in the API repo), its D1 schema and seed script, and deployed the UI to Cloudflare Pages.
 
 In short, the agent wrote nearly all of the code and the first draft of every document.
 
@@ -25,12 +25,15 @@ In short, the agent wrote nearly all of the code and the first draft of every do
 - An evaluator style run. Fresh clones of both repositories, a new SQLite file, custom `EVAL_*` usernames and different ports, then `migrate`, `seed_demo` run twice, both servers and `npm test`. 13 of 13 passed and the JSON report was written.
 - Manual checks in a browser at desktop and 375 px phone width for the map, details panel, dashboard chart and role based navigation.
 - TypeScript build (`tsc -b`) and ESLint with no errors.
+- The same 13 Playwright tests against the Worker on a local D1 database (passed twice) and against the hosted Cloudflare site (13 of 13 passed).
 
 ## Corrections made during the work
 
 - Creating a user from a form post saved the account as inactive, because DRF reads a missing boolean in form data as false. An API test caught it. New accounts now always start active.
 - The Playwright suite failed once on a second back to back run. The cause was the API's own login rate limit (30 per minute per IP). The limit is now set by `LOGIN_THROTTLE_RATE`, kept at 30 per minute for the hosted demo and raised in `evaluation.json` for the evaluation run.
 - The Load dialog reset its form through the React event after an `await`, when that reference is already gone. It now keeps the form element before the request.
+- The first Worker port issued a new token on every login, which signed out the user's other sessions. Django reuses one token per user. The Playwright roles test caught it, and the port now reuses the token too.
+- Against the hosted site the live update test passed only just inside 5 seconds and failed once. The map now polls every 2 seconds instead of 3.
 - The first ARIA grid markup on the map was not a valid grid structure. It was replaced with plain buttons that each carry a full label such as "B2 Occupied, pallet PLT-0016".
 
 ## My own review
@@ -39,6 +42,6 @@ TODO before submitting. Write here, in your own words, what you read and checked
 
 ## Remaining uncertainty
 
-- The hosted demo runs on free plans. Cold starts and provider limits are outside my control.
-- Polling was tested on a local network. On a slow mobile link a poll can take longer than usual, though the 3 second interval leaves room inside the 5 second target.
+- The hosted API is a separate TypeScript implementation of the Django API. The shared test suite checks the main flows, not every error message, so small differences may remain.
+- Polling was tested on a local network. On a slow mobile link a poll can take longer than usual, though the 2 second interval leaves room inside the 5 second target.
 - Tests cover the main flows and role rules, not every validation message in the UI.
