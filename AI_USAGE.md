@@ -21,12 +21,14 @@ In short, the agent wrote nearly all of the code and the first draft of every do
 
 ## How the output was checked
 
-- API unit tests (`python manage.py test`) after each change. Final run 24 of 24 passed.
+- API unit tests (`python manage.py test`) after each change. Final run 27 of 27 passed.
 - Playwright suite against a running local API and UI. 13 of 13 passed on three runs in a row.
 - An evaluator style run. Fresh clones of both repositories, a new SQLite file, custom `EVAL_*` usernames and different ports, then `migrate`, `seed_demo` run twice, both servers and `npm test`. 13 of 13 passed and the JSON report was written.
 - Manual checks in a browser at desktop and 375 px phone width for the map, details panel, dashboard chart and role based navigation.
 - TypeScript build (`tsc -b`) and ESLint with no errors.
 - After the redesign, 16 Playwright tests (3 new for the landing page and cookies) passed locally and against both hosted sites.
+- A red team pass against a throwaway local database, run by a separate agent that only reported findings. It tried stale tokens, role escalation, bad input, parallel requests, forged headers and the seed command. The findings and fixes are in the Security review section of DESIGN.md.
+- Final run after the display settings and security fixes. 19 of 19 Playwright tests passed locally and against the hosted sites.
 
 ## Corrections made during the work
 
@@ -35,14 +37,26 @@ In short, the agent wrote nearly all of the code and the first draft of every do
 - The Load dialog reset its form through the React event after an `await`, when that reference is already gone. It now keeps the form element before the request.
 - The first landing page put the navigation bar over the top row of the demo floor, so those slots could not be tapped. The new landing test caught it.
 - Against the hosted site the live update test passed only just inside 5 seconds and failed once. The map now polls every 2 seconds instead of 3.
+- Ten parallel unloads of one slot on SQLite returned some 500 errors ("database is locked"). SQLite transactions now take the write lock at the start and wait, and a rerun gave one success and nine 409s.
+- When the Worker folder was deleted, a commit also pushed its local leftovers, including a file with password hashes of the hosted demo accounts. The files were removed, all three hosted passwords were changed and every session was signed out. The old hashes are still in git history but no longer match anything.
 - The first ARIA grid markup on the map was not a valid grid structure. It was replaced with plain buttons that each carry a full label such as "B2 Occupied, pallet PLT-0016".
 
 ## My own review
 
-TODO before submitting. Write here, in your own words, what you read and checked yourself, for example which files you walked through, what you ran, and anything you changed or questioned.
+I directed the work and made the calls the brief leaves open, and the agent wrote the code. What I did myself.
+
+- Had the agent walk me through the brief, the company and the kind of warehouse it describes, then pushed on whether the design fits a shuttle run pallet store rather than a generic stock app.
+- Rejected the first console look as too plain and asked for the redesign, the landing page and the app subdomain.
+- Asked for a full review of the code, the logic and the warehouse model before hosting.
+- Chose to host the real Django app instead of the TypeScript port, so the hosted demo runs the code I am submitting, and chose free tiers only.
+- Approved each public step myself (creating the repositories, every deploy) and had the unused Worker and its database deleted.
+- Before submitting, asked for a readiness check against the brief and a red team pass, and had every finding fixed with a test.
+- Ran the console locally and on the hosted sites and clicked through the roles.
+
+I am responsible for the whole submission and will explain any part of it in the interview.
 
 ## Remaining uncertainty
 
-- The hosted API is a separate TypeScript implementation of the Django API. The shared test suite checks the main flows, not every error message, so small differences may remain.
+- The hosted API runs on Postgres and local evaluation runs on SQLite. The parallel request fix was load tested on SQLite only. Postgres row handling is covered by the same database constraints and the conditional update.
 - Polling was tested on a local network. On a slow mobile link a poll can take longer than usual, though the 2 second interval leaves room inside the 5 second target.
 - Tests cover the main flows and role rules, not every validation message in the UI.
